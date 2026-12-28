@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Student Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar navigation -->
+  <aside class="sidebar">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L1 9l11 5 9-4.1V16h2V9zM6 13v4c3 3 9 3 12 0v-4l-6 2.7z"/></svg>
+      <h1>Student Portal</h1>
+    </div>
+    <nav>
+      <button type="button" class="nav-button active" data-section="dashboard"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg> Dashboard</button>
+      <button type="button" class="nav-button" data-section="courses"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h13a3 3 0 013 3v15H7a3 3 0 01-3-3zM7 17a1 1 0 000 2h11v-2z"/></svg> Courses</button>
+      <button type="button" class="nav-button" data-section="assignments"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15H5zM8 11v2h9v-2zM8 15v2h9v-2z"/></svg> Assignments</button>
+      <button type="button" class="nav-button" data-section="announcements"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l10-5v16L7 15H3zM19 9h2v6h-2z"/></svg> Announcements</button>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- Student profile, visible on every page -->
+    <header class="topbar">
+      <span class="avatar" aria-hidden="true">AK</span>
+      <div>
+        <strong>Ali Khan</strong>
+        <p class="hint">CS-2024-017 · 5th semester</p>
+      </div>
+    </header>
+
+    <!-- 1. Dashboard -->
+    <section id="dashboard" class="page active">
+      <div class="dashboard-grid">
+
+        <div>
+          <div class="banner">
+            <div>
+              <p id="today"></p>
+              <h2>Welcome back, Ali!</h2>
+              <p>BS Computer Science · 5th semester</p>
+            </div>
+            <!-- Simple illustration: a graduation cap on a stack of books -->
+            <svg viewBox="0 0 160 130" aria-hidden="true">
+              <rect x="30" y="100" width="110" height="18" rx="5" fill="#fbbf24"/>
+              <rect x="42" y="82" width="96" height="18" rx="5" fill="#f9a8d4"/>
+              <rect x="36" y="64" width="100" height="18" rx="5" fill="#ffffff"/>
+              <path d="M85 10l62 24-62 24-62-24z" fill="#2e1065"/>
+              <path d="M55 48v18c16 10 44 10 60 0V48L85 60z" fill="#4c1d95"/>
+              <path d="M140 37v26" stroke="#fbbf24" stroke-width="4"/>
+              <circle cx="140" cy="66" r="6" fill="#fbbf24"/>
+            </svg>
+          </div>
+
+          <h3 class="section-title">Overview</h3>
+          <div class="summary">
+            <div class="card stat">
+              <p class="big-number">3.42</p>
+              <p>Current GPA</p>
+            </div>
+            <div class="card stat">
+              <p class="big-number" id="course-count">0</p>
+              <p>Enrolled Courses</p>
+            </div>
+            <div class="card stat">
+              <p class="big-number" id="pending-count">0</p>
+              <p>Pending Work</p>
+            </div>
+          </div>
+
+          <div class="title-row">
+            <h3 class="section-title">Enrolled Courses</h3>
+            <button type="button" class="link-button" data-open="courses">See all</button>
+          </div>
+          <div id="dashboard-courses" class="course-grid"></div>
+        </div>
+
+        <div>
+          <div class="title-row">
+            <h3 class="section-title">Instructors</h3>
+          </div>
+          <div id="instructors" class="instructors"></div>
+
+          <div class="title-row">
+            <h3 class="section-title">Upcoming</h3>
+            <button type="button" class="link-button" data-open="assignments">Manage</button>
+          </div>
+          <div class="card"><ul id="upcoming-list"></ul></div>
+
+          <div class="title-row">
+            <h3 class="section-title">Latest Notices</h3>
+            <button type="button" class="link-button" data-open="announcements">See all</button>
+          </div>
+          <div class="card"><ul id="news-list"></ul></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. Courses -->
+    <section id="courses" class="page">
+      <h2>Courses</h2>
+      <p class="subtitle">Courses you are enrolled in this semester.</p>
+      <div id="course-list"></div>
+    </section>
+
+    <!-- 3. Assignments -->
+    <section id="assignments" class="page">
+      <h2>Assignments</h2>
+      <p class="subtitle">Check deadlines and update your submission status.</p>
+
+      <div class="card table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Assignment</th>
+              <th>Deadline</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="assignment-table"></tbody>
+        </table>
+      </div>
+
+      <form class="card" id="status-form" novalidate>
+        <h3>Change Assignment Status</h3>
+        <p class="hint">Fields marked * are required.</p>
+
+        <label for="assignment-select">Assignment *</label>
+        <select id="assignment-select">
+          <option value="">-- Select an assignment --</option>
+        </select>
+        <p class="error" id="assignment-error" role="alert"></p>
+
+        <label for="status-select">New status *</label>
+        <select id="status-select">
+          <option value="">-- Select a status --</option>
+          <option value="Not Started">Not Started</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Submitted">Submitted</option>
+        </select>
+        <p class="error" id="status-error" role="alert"></p>
+
+        <button type="submit" class="primary-button">Save Status</button>
+        <button type="reset" class="secondary-button">Clear</button>
+      </form>
+    </section>
+
+    <!-- 4. Announcements -->
+    <section id="announcements" class="page">
+      <h2>Announcements</h2>
+      <p class="subtitle">Latest news from the university.</p>
+      <div id="announcement-list"></div>
+    </section>
+
+  </main>
+
+  <!-- Feedback message shown after an action -->
+  <div id="message" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
